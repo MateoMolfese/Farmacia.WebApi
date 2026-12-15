@@ -3,12 +3,14 @@ using Farmacia.Application;
 using Farmacia.Application.Dtos.Proveedor;
 using Farmacia.Entities;
 using Farmacia.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Farmacia.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ProveedoresController : ControllerBase
     {
         private readonly ILogger<ProveedoresController> _logger;

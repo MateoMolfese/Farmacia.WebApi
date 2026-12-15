@@ -3,12 +3,14 @@ using Farmacia.Application;
 using Farmacia.Application.Dtos.Medicamento;
 using Farmacia.Entities;
 using Farmacia.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Farmacia.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class MedicamentosController : ControllerBase
     {
         private readonly ILogger<MedicamentosController> _logger;
@@ -72,7 +74,6 @@ namespace Farmacia.WebApi.Controllers
                 return NotFound();
 
             _mapper.Map(medicamentoRequestDto, medicamentoBack);
-            medicamentoBack.Marca = null;
             _medicamento.Save(medicamentoBack);
             return Ok();
         }

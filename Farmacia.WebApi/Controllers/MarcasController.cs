@@ -3,25 +3,29 @@ using Farmacia.Application;
 using Farmacia.Application.Dtos.Marca;
 using Farmacia.Entities;
 using Farmacia.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Farmacia.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class MarcasController : ControllerBase
     {
         private readonly ILogger<MarcasController> _logger;
         private readonly IStringService _stringService;
         private readonly IApplication<Marca> _marca;
+        private readonly IApplication<Medicamento> _medicamento;
         private readonly IMapper _mapper;
 
-        public MarcasController(IApplication<Marca> marca
+        public MarcasController(IApplication<Marca> marca, IApplication<Medicamento> medicamento
             , ILogger<MarcasController> logger
             , IStringService stringService
             , IMapper mapper)
         {
             _marca = marca;
+            _medicamento = medicamento;
             _logger = logger;
             _stringService = stringService;
             _mapper = mapper;
@@ -85,6 +89,10 @@ namespace Farmacia.WebApi.Controllers
             Marca marcaBack = _marca.GetById(Id.Value);
             if (marcaBack is null)
                 return NotFound();
+
+            bool tieneMedicamentos = _medicamento.GetAll().Any(m => m.IdMarca == marcaBack.Id);
+            if (tieneMedicamentos)
+                return Conflict("No se puede eliminar la marca porque tiene medicamentos asociados");
 
             _marca.Delete(marcaBack.Id);
             return Ok();

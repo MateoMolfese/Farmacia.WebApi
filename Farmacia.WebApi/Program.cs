@@ -55,6 +55,13 @@ builder.Services.AddIdentity<User, Role>(options =>
 .AddEntityFrameworkStores<DbDataAccess>()
 .AddDefaultTokenProviders();
 
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+});
+
 // Database
 builder.Services.AddDbContext<DbDataAccess>(options =>
 {
