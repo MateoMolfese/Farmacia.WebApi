@@ -3,12 +3,14 @@ using Farmacia.Application;
 using Farmacia.Application.Dtos.TiposDeMedicamento;
 using Farmacia.Entities;
 using Farmacia.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Farmacia.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class TiposDeMedicamentoController : ControllerBase
     {
         private readonly ILogger<TiposDeMedicamentoController> _logger;
